@@ -17,9 +17,13 @@ int main ()
 	//SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
     //--------------------------------------------------------------------------------------
-    const int screenWidth = 500;
-    const int screenHeight = 400;
-
+    const int screenWidth = 1280;
+    const int screenHeight = 800;
+    const int floorHeight = 100;
+    const int playerHeight = 100;
+    const int playerWidth = 50;
+    const int middleHeight = screenHeight / 2 - playerHeight /2 - floorHeight/2;
+    const int middleWidth = screenWidth/2 - playerWidth/2;
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
 	// Utility function from resource_dir.h to find the resources folder and set it as the current working directory so we can load from it
@@ -33,17 +37,12 @@ int main ()
     BeginDrawing();
 
 		// Setup the back buffer for drawing (clear color and depth buffers)
-		ClearBackground(BLACK);
+		ClearBackground(SKYBLUE);
 
 		// draw some text using the default font
-		DrawRectangle(125, 50, 50, 100, VIOLET);
+		DrawRectangle(0, screenHeight - floorHeight, screenWidth, floorHeight, GREEN);
 
-    // draw some text using the default font
-		DrawRectangle(325, 50, 50, 100, VIOLET);
-
-    DrawRectangle(100, 300, 300, 50, VIOLET);
-    DrawRectangle(400, 250, 50, 50, VIOLET);
-    DrawRectangle(50, 250, 50, 50, VIOLET);
+    DrawRectangle(middleWidth, middleHeight, playerWidth, playerHeight, RED);
 
 		// end the frame and get ready for the next one  (display frame, poll input, etc...)
 		EndDrawing();
