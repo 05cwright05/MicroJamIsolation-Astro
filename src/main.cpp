@@ -10,7 +10,7 @@ by Jeffery Myers is marked with CC0 1.0. To view a copy of this license, visit h
 #include "raylib.h"
 #include <iostream>
 #include "resource_dir.h"	// utility header for SearchAndSetResourceDir
-#include "Entity.h"
+#include "GravityEntity.h"
 #include "Player.h"
 
 
@@ -41,7 +41,6 @@ int main ()
 
     Player p = Player(middleWidth, middleHeight, playerWidth, playerHeight);
 
-    Rectangle Player = {playerPosition.x, playerPosition.y, playerWidth, playerHeight};
     Rectangle Coin = {(float)GetRandomValue(0, screenWidth - 50), 500, 50, 50};
 
 	// Utility function from resource_dir.h to find the resources folder and set it as the current working directory so we can load from it
@@ -57,9 +56,10 @@ int main ()
       p.handleJump(playAreaHeight);
     }
     p.handleGravity(playAreaHeight);
+    Rectangle player_rect = {p.x, p.y, p.width, p.height};
 
     
-    if (CheckCollisionRecs(Player, Coin)) {
+    if (CheckCollisionRecs(player_rect, Coin)) {
       score++;
       std::cout << score << "SCORE" << std::endl;
       Coin.x = (float)GetRandomValue(0, screenWidth - 50);
@@ -74,10 +74,9 @@ int main ()
     DrawText(TextFormat("Score: %d", score), 25, 25, 32, WHITE);   
 
 		// draw player
-    DrawRectangle(p.x, p.y, p.width, p.height, RED);
+    DrawRectangleRec(player_rect, RED);
     //draw floor
 		DrawRectangle(0,screenHeight - floorHeight, screenWidth, floorHeight, GREEN);
- 
 
     //coin jawn
     DrawRectangleRec(Coin, YELLOW);
